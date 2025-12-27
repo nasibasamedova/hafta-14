@@ -1,0 +1,37 @@
+select sut_id,musteri_kodu,sut_fiyat,sut_lt,sut_tutar,tarih
+from alinan_sut
+where sut_lt<(select  AVG(sut_lt) 
+from alinan_sut)
+
+select sum (sut_tutar)
+from alinan_sut
+where (musteri_kodu=100)
+
+
+
+select AVG (nasiba)
+from (SELECT musteri_kodu, SUm (sut_tutar) as nasiba
+from alinan_sut
+group by musteri_kodu)
+
+
+create procedure musteri_hesap_getir
+@p1 int
+as begin 
+SELECT  alinan_sut.musteri_kodu,sum (sut_tutar),sum (urun_tutar)
+FROM alinan_sut
+INNER JOIN verilen_urun ON alinan_sut.musteri_kodu=verilen_urun.musteri_kodu
+where (alinan_sut.musteri_kodu=@p1)
+group by  alinan_sut.musteri_kodu
+order by alinan_sut.musteri_kodu 
+end
+
+SELECT *
+FROM alinan_sut
+WHERE tarih BETWEEN '2014-10-01'AND '2014-10-30';
+
+select sum (sut_tutar)
+from alinan_sut
+where tarih between '2015-10-01' and '2015-10-30';
+
+nasiba samedova
